@@ -1,4 +1,5 @@
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db import transaction
 from django.db.models import F
@@ -94,8 +95,9 @@ def detalle_juego(request, juego_id):
     return render(request, 'detalle.html', contexto)
 
 
+@login_required
 def comprobante(request, codigo):
-    pedido = get_object_or_404(Pedido, codigo=codigo)
+    pedido = get_object_or_404(Pedido, codigo=codigo, usuario=request.user)
     total = pedido.juego.precio * pedido.cantidad
 
     contexto = {
@@ -104,6 +106,19 @@ def comprobante(request, codigo):
     }
 
     return render(request, 'comprobante.html', contexto)
+
+
+@login_required
+def mis_pedidos(request):
+    pedidos = (
+        Pedido.objects.filter(usuario=request.user)
+        .select_related('juego')
+        .order_by('-fecha_pedido')
+    )
+    for pedido in pedidos:
+        pedido.total = pedido.juego.precio * pedido.cantidad
+
+    return render(request, 'mis_pedidos.html', {'pedidos': pedidos})
 
 
 def registro(request):
@@ -120,3 +135,4 @@ def registro(request):
         formulario = RegistroForm()
 
     return render(request, 'registro.html', {'formulario': formulario})
+

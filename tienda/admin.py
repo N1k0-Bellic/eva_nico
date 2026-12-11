@@ -2,10 +2,12 @@ from django.contrib import admin
 from django.utils.html import format_html
 from .models import Categoria, Juego, Pedido
 
+
 @admin.register(Categoria)
 class CategoriaAdmin(admin.ModelAdmin):
     list_display = ('nombre',)
     search_fields = ('nombre',)
+
 
 @admin.register(Juego)
 class JuegoAdmin(admin.ModelAdmin):
@@ -23,8 +25,9 @@ class JuegoAdmin(admin.ModelAdmin):
             return format_html('<img src="{}" style="height: 50px; border-radius: 4px;" />', obj.imagen_caja.url)
         return "Sin imagen"
 
+
 @admin.register(Pedido)
 class PedidoAdmin(admin.ModelAdmin):
-    list_display = ('codigo', 'juego', 'nombre_comprador', 'correo_comprador', 'telefono_comprador', 'cantidad', 'fecha_pedido')
-    list_filter = ('juego',)
-    search_fields = ('codigo', 'nombre_comprador', 'correo_comprador')
+    list_display = ('codigo', 'usuario', 'juego', 'nombre_comprador', 'correo_comprador', 'telefono_comprador', 'cantidad', 'fecha_pedido')
+    list_filter = ('juego', 'usuario')
+    search_fields = ('codigo', 'usuario__username', 'nombre_comprador', 'correo_comprador')
