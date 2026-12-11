@@ -37,6 +37,9 @@ def detalle_juego(request, juego_id):
     )
 
     if request.method == 'POST':
+        if not request.user.is_authenticated:
+            return redirect(f"/entrar/?next={request.path}")
+
         formulario = PedidoForm(request.POST)
 
         if juego.stock == 0:
@@ -63,6 +66,9 @@ def detalle_juego(request, juego_id):
                     if actualizados:
                         pedido = formulario.save(commit=False)
                         pedido.juego = juego
+                        pedido.usuario = request.user
+                        pedido.nombre_comprador = request.user.first_name or request.user.username
+                        pedido.correo_comprador = request.user.email
                         pedido.save()
 
                 if actualizados:

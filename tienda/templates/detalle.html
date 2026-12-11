@@ -28,23 +28,21 @@
 <h3>Realizar pedido</h3>
 
 {% if juego.stock > 0 %}
-
-    <form method="post">
-        {% csrf_token %}
-
-        {{ formulario.as_p }}
-
-        <button type="submit">
-            Confirmar pedido
-        </button>
-    </form>
-
+    {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+            {{ formulario.as_p }}
+            <button type="submit">
+                Confirmar pedido
+            </button>
+        </form>
+    {% else %}
+        <p>Debes <a href="{% url 'tienda:login' %}?next={{ request.path }}">iniciar sesión</a> para realizar un pedido.</p>
+    {% endif %}
 {% else %}
-
     <p class="agotado">
         Este juego está agotado.
     </p>
-
 {% endif %}
 
 <hr>

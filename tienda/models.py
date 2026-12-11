@@ -1,4 +1,5 @@
 import uuid
+from django.conf import settings
 from django.db import models
 
 class Categoria(models.Model):
@@ -31,6 +32,11 @@ class Juego(models.Model):
         return self.nombre
 
 class Pedido(models.Model):
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='pedidos',
+    )
     juego = models.ForeignKey(Juego, on_delete=models.CASCADE, related_name='pedidos')
     nombre_comprador = models.CharField(max_length=100)
     correo_comprador = models.EmailField()
