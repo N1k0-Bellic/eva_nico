@@ -1,8 +1,9 @@
+from django.contrib.auth import login
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db import transaction
 from django.db.models import F
 from .models import Categoria, Juego, Pedido
-from .forms import PedidoForm
+from .forms import PedidoForm, RegistroForm
 
 
 def inicio(request):
@@ -97,3 +98,19 @@ def comprobante(request, codigo):
     }
 
     return render(request, 'comprobante.html', contexto)
+
+
+def registro(request):
+    if request.user.is_authenticated:
+        return redirect('tienda:inicio')
+
+    if request.method == 'POST':
+        formulario = RegistroForm(request.POST)
+        if formulario.is_valid():
+            usuario = formulario.save()
+            login(request, usuario)
+            return redirect('tienda:inicio')
+    else:
+        formulario = RegistroForm()
+
+    return render(request, 'registro.html', {'formulario': formulario})
