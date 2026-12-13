@@ -4,11 +4,12 @@ from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from tienda.api import CategoriaViewSet, JuegoViewSet
+from tienda.api import CategoriaViewSet, JuegoViewSet, PedidoViewSet
 
 router = DefaultRouter()
 router.register('categorias', CategoriaViewSet)
 router.register('juegos', JuegoViewSet, basename='juego')
+router.register('pedidos', PedidoViewSet, basename='pedido')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
